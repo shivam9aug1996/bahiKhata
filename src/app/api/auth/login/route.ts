@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { connectDB } from "../../lib/dbconnection";
-import { secretKey } from "../../lib/keys";
+import { authCookieSecure, secretKey } from "../../lib/keys";
 
 // Force dynamic rendering since we use cookies
 export const dynamic = 'force-dynamic';
@@ -60,7 +60,7 @@ export async function POST(req, res) {
           cookies().set("bahi_khata_user_token", token, {
             // expires: expirationDate,
             httpOnly: true,
-            secure: true,
+            secure: authCookieSecure,
           });
           cookies().set(
             "bahi_khata_user_data",
@@ -68,7 +68,7 @@ export async function POST(req, res) {
             {
               // expires: expirationDate,
               httpOnly: true,
-              secure: true,
+              secure: authCookieSecure,
             }
           );
 
@@ -127,7 +127,7 @@ export async function POST(req, res) {
       cookies().set("bahi_khata_user_token", token, {
         // expires: expirationDate,
         httpOnly: true,
-        secure: true,
+        secure: authCookieSecure,
       });
       cookies().set(
         "bahi_khata_user_data",
@@ -135,7 +135,7 @@ export async function POST(req, res) {
         {
           //  expires: expirationDate,
           httpOnly: true,
-          secure: true,
+          secure: authCookieSecure,
         }
       );
 
